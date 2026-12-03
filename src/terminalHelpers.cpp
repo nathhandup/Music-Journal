@@ -7,6 +7,8 @@
 #include <fstream>
 #include <string>
 
+// These are test shell helper functions. No need to optimize anything here.
+
 bool _add__new_artist(LinkedList* list) {
     struct ArtistInfo* temp = new ArtistInfo;
     std::cout << "\n";

@@ -20,6 +20,7 @@
 int main(void) {
     /* Load list from .bin file */
     LinkedList* list = loadList();
+    // Test shell. Abstract into a separate function to easily comment out.
     while(1) {
         std::cout << "Use one of the following commands:  ";
         std::cout << "Add Artist (AA), ";
