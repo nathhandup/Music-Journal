@@ -24,6 +24,7 @@ bool LinkedList::pushData(ArtistInfo* value) {
     // Case 1: empty list
     if (head == NULL) {
         head = new Node(value);
+        head->size += 1;
         return 1;
     }
 
@@ -36,6 +37,7 @@ bool LinkedList::pushData(ArtistInfo* value) {
         Node* newNode = new Node(value);
         newNode->next = head;
         head = newNode;
+        head->size += 1;
         return 1;
     }
 
@@ -51,6 +53,7 @@ bool LinkedList::pushData(ArtistInfo* value) {
     Node* newNode = new Node(value);
     newNode->next = current->next;
     current->next = newNode;
+    head -> size += 1;
     return 1;
 }
 
@@ -87,6 +90,7 @@ bool LinkedList::removeData(std::string value) {
             }
             delete current->data;
             delete current;
+            head->size -= 1;
             return true;
         }
         prev = current;

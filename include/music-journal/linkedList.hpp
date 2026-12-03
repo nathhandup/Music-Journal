@@ -3,14 +3,14 @@
 #include "artistInfo.hpp"
 
 /* Node structure for linked list of ArtistInfo structures */
-/* Make doubly linked !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! */
 struct Node {
+    int size = 0;
     // artist name and vector of albums
     ArtistInfo* data;
-    // next note
+    // next node
     Node* next;
     // constructor
-    Node(ArtistInfo* val) : data(val), next(NULL) {}
+    Node(ArtistInfo* val) : size(1), data(val), next(NULL) {}
 };
 
 class LinkedList {

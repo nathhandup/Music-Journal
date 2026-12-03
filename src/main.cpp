@@ -16,6 +16,7 @@
 #include "linkedList.hpp"
 #include "saveFeatures.hpp"
 #include "terminalHelpers.hpp"
+#include "dLinkedList.hpp"
 
 int main(void) {
     /* Load list from .bin file */
