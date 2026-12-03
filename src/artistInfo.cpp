@@ -13,7 +13,7 @@ void printArtistInfo(const struct ArtistInfo* obj) {
         return;
     } 
 
-    for(int i = 0; i < objalbums.size(); i++) {
+    for(int i = 0; i < static_cast<int>(objalbums.size()); i++) {
         std::cout << "- " << objalbums[i] << "\n";
     }
     std::cout << "|-----------------------------------|\n";

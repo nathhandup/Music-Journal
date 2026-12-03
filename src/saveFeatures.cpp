@@ -32,7 +32,7 @@ bool saveList(struct LinkedList* list) {
     out.write(reinterpret_cast<const char*>(&length), sizeof(length));
 
     iterator = list->head;
-    for(int i = 0; i < length; i++) {
+    for(int i = 0; i < static_cast<int>(length); i++) {
         ArtistInfo* a = iterator->data;
         saveString(a->name, out);
         saveVectorOfStrings(a->albums, out);

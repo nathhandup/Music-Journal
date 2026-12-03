@@ -1,0 +1,6 @@
+.dist
+.vscode
+bin
+src
+.gitattributes
+build

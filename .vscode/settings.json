@@ -107,5 +107,6 @@
     "text_encoding": "cpp",
     "typeinfo": "cpp",
     "variant": "cpp"
-  }
+  },
+  "cmake.sourceDirectory": "C:/Users/nated/OneDrive/Desktop/projects/music_journal/music-journal/include/music-journal"
 }
