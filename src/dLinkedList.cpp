@@ -1,11 +1,9 @@
 #include <iostream>
 #include <string.h>
-#include "artistInfo.hpp"
+#include "artist.hpp"
 #include "DLinkedList.hpp"
 
-DLinkedList::DLinkedList() {
-    head = NULL;
-}
+DLinkedList::DLinkedList() : head(NULL), size(0) {}
 
 DLinkedList::~DLinkedList() {
     while(head) {
@@ -16,11 +14,12 @@ DLinkedList::~DLinkedList() {
     }
 }
 
-bool DLinkedList::addData(ArtistInfo* value) {
+bool DLinkedList::addData(Artist* value) {
     if(!value) {
         std::cerr << "Error with DLinkedList::addData(): Passed null\n";
         return 0;
     }
+    
     // Case 1: empty list
     if (head == NULL) {
         head = new DNode(value);
@@ -31,8 +30,8 @@ bool DLinkedList::addData(ArtistInfo* value) {
     }
 
     // Case 2: new node should go before the head
-    if (before(value, head->data)) {
-        if(value->name == head->data->name) {
+    if (value->before(head->data)) {
+        if(value->nameOf() == head->data->nameOf()) {
             std::cerr << "Error in LinkedList::pushData(): Name Already Exits\n";
             return 0;
         }
@@ -50,10 +49,10 @@ bool DLinkedList::addData(ArtistInfo* value) {
     // Iterate down the linked list until value no longer belongs before
     // the next node. once we've hit the node that it doesnt belong before,
     // we insert after this node. 
-    while (current->next && !before(value, current->next->data)) {
+    while (current->next && value->before(current->next->data)) {
         current = current->next;
     }
-    if(value->name == current->data->name) {
+    if(value->nameOf() == current->data->nameOf()) {
         std::cerr << "Error in LinkedList::pushData(): Name Already Exits\n";
         return 0;
     }
@@ -76,7 +75,7 @@ void DLinkedList::printList() const {
     std::cout << "\n";
     std::cout << "|-----------------------------------|\n";
     while (current && current->data) {
-        printArtistInfo(current->data);
+        current->data->printArtist();
         current = current->next;
     }
     std::cout << "\n";
@@ -89,7 +88,7 @@ bool DLinkedList::removeData(std::string value) {
     }
     DNode* current = head;
     while(current) {
-        if(value == current->data->name) {
+        if(value == current->data->nameOf()) {
             if(current->prev) {
                 current->prev->next = current->next;
             } 
@@ -106,13 +105,13 @@ bool DLinkedList::removeData(std::string value) {
     return false;
 }   
 
-struct ArtistInfo* DLinkedList::pullData (std::string value) {
+struct Artist* DLinkedList::pullData (std::string value) {
     if(!head) {
         std::cerr << "Error in LinkedList::pullData(): Head Null\n";
     }
     DNode* current = head;
     while(current) {
-        if(current->data->name == value) {
+        if(current->data->nameOf() == value) {
             return current->data;
         }
         current = current->next;

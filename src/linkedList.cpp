@@ -1,11 +1,9 @@
 #include <iostream>
 #include <string.h>
-#include "artistInfo.hpp"
+#include "artist.hpp"
 #include "linkedList.hpp"
 
-LinkedList::LinkedList() {
-    head = NULL;
-}
+LinkedList::LinkedList() : head(NULL), size(0) {}
 
 LinkedList::~LinkedList() {
     while(head) {
@@ -16,7 +14,7 @@ LinkedList::~LinkedList() {
     }
 }
 
-bool LinkedList::pushData(ArtistInfo* value) {
+bool LinkedList::addData(Artist* value) {
     if(!value) {
         std::cerr << "Error with LinkedList::pushData(): Passed null\n";
         return 0;
@@ -29,8 +27,8 @@ bool LinkedList::pushData(ArtistInfo* value) {
     }
 
     // Case 2: new node should go before the head
-    if (before(value, head->data)) {
-        if(value->name == head->data->name) {
+    if (value->before(head->data)) {
+        if(value->nameOf() == head->data->nameOf()) {
             std::cerr << "Error in LinkedList::pushData(): Name Already Exits\n";
             return 0;
         }
@@ -43,10 +41,10 @@ bool LinkedList::pushData(ArtistInfo* value) {
 
     // Case 3: find proper place to insert in the middle or at end
     Node* current = head;
-    while (current->next && !before(value, current->next->data)) {
+    while (current->next && !value->before(current->next->data)) {
         current = current->next;
     }
-    if(value->name == current->data->name) {
+    if(value->nameOf() == current->data->nameOf()) {
         std::cerr << "Error in LinkedList::pushData(): Name Already Exits\n";
         return 0;
     }
@@ -68,7 +66,7 @@ void LinkedList::printList() const {
     std::cout << "\n";
     std::cout << "|-----------------------------------|\n";
     while (current && current->data) {
-        printArtistInfo(current->data);
+        current->data->printArtist();
         current = current->next;
     }
     std::cout << "\n";
@@ -82,7 +80,7 @@ bool LinkedList::removeData(std::string value) {
     Node* current = head;
     Node* prev = NULL;
     while(current) {
-        if(value == current->data->name) {
+        if(value == current->data->nameOf()) {
             if(prev) {
                 prev->next = current->next;
             } else {
@@ -100,13 +98,13 @@ bool LinkedList::removeData(std::string value) {
     return false;
 }   
 
-struct ArtistInfo* LinkedList::pullData (std::string value) {
+struct Artist* LinkedList::pullData (std::string value) {
     if(!head) {
         std::cerr << "Error in LinkedList::pullData(): Head Null\n";
     }
     Node* current = head;
     while(current) {
-        if(current->data->name == value) {
+        if(current->data->nameOf() == value) {
             return current->data;
         }
         current = current->next;

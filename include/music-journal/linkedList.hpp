@@ -1,43 +1,37 @@
 #ifndef LINKEDLIST_HPP
 #define LINKEDLIST_HPP
-#include "artistInfo.hpp"
+#include "artist.hpp"
 
 /* Node structure for linked list of ArtistInfo structures */
 struct Node {
+    // MOVE THIS TO THE LINKED LIST CLASS DUMMY
     int size = 0;
     // artist name and vector of albums
-    ArtistInfo* data;
+    Artist* data;
     // next node
     Node* next;
     // constructor
-    Node(ArtistInfo* val) : size(1), data(val), next(NULL) {}
+    Node(Artist* val) : size(1), data(val), next(NULL) {};
 };
 
 class LinkedList {
 public:
     // Head node with all other nodes stored within
     Node* head;
+    // size of linked list
+    int size;
     // Constructor
     LinkedList();
     // Deconstructor
     ~LinkedList();
     // Pushes value to linked list and preserves ordering
-    // rename to add data? push and remove dont sound very intuitive when mixed together.
-    bool pushData(ArtistInfo* value);
+    bool addData(Artist* value);
     // Prints entire linked list
     void printList() const;
-    // Removes value and returns true if successful,
-    // Why are we removing by std::string? each node should be associated with a key
-    // Maybe not a key. if we do that then we still have the problem of having to treverse until that key
-    // Creating a hash map of alphabet size containing pointers to where the beginning of each alpha letter
-    // begins could be good, but still has O(n) complexity. 
-    // Why even have a linked list structure at that point? 
-    // To-do: hash map implementation with doubly linked list node structure at each hash point. 
-    // or does nothing and returns false
+    // Removes value and returns true if successful, false otherwise
     bool removeData(std::string value);
     // Pulls data that matches value, returns null if not found
-    // maybe rename? consider
-    struct ArtistInfo* pullData(std::string value);
+    struct Artist* pullData(std::string value);
 };
 
 #endif

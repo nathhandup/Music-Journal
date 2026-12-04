@@ -1,5 +1,6 @@
 #include "terminalHelpers.hpp"
 #include "linkedList.hpp"
+#include "artist.hpp"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,17 +8,42 @@
 #include <fstream>
 #include <string>
 
-// These are test shell helper functions. No need to optimize anything here.
+void testShell(LinkedList* list) {
+    while(1) {
+        std::cout << "Use one of the following commands:  ";
+        std::cout << "Add Artist (AA), ";
+        std::cout << "Add Album to Artist (AAA), ";
+        std::cout << "Remove Artist (RA), ";
+        std::cout << "Print (P), ";
+        std::cout << "Quit (Q)\n";
+        std::cout << "\n";
+        std::string intake;
+        std::getline(std::cin, intake);
+        
+        if(intake == "AA") {
+            _add_new_artist(list);
+        } else if(intake == "AAA") {
+            _add_albums_to_artist(list);
+        } else if(intake == "RA") {
+            _remove_artist(list);
+        } else if(intake == "P") {
+            list->printList();
+        } else if(intake == "Q") {  
+            break;
+        }
+    }
+}
 
-bool _add__new_artist(LinkedList* list) {
-    struct ArtistInfo* temp = new ArtistInfo;
+// These are test shell helper functions. No need to optimize anything here.
+bool _add_new_artist(LinkedList* list) {
+    struct Artist* temp = new Artist;
     std::cout << "\n";
     std::cout << "Provide the artist's name: \n";
     std::cout << "\n";
     /* Grab name */
     std::string name;
     std::getline(std::cin, name);
-    addName(name, temp);
+    temp->addName(name);
     /* Grab albums */
     std::vector<std::string> albums;
     std::cout << "\n";
@@ -29,10 +55,10 @@ bool _add__new_artist(LinkedList* list) {
         if (name.length() == 0) {
             break;
         }
-        addAlbum(name, temp);
+        temp->addAlbum(name);
     }
     // Creates ArtistInfo object and adds it to linkedlist
-    if  (!list->pushData(temp)) {
+    if  (!list->addData(temp)) {
         return false;
     }
     std::cout << "Done. Returning to menu.\n";
@@ -47,7 +73,7 @@ bool _add_albums_to_artist(LinkedList* list) {
     std::string name;
     std::getline(std::cin, name);
     /* Pull data from list */
-    struct ArtistInfo* temp = list->pullData(name);
+    struct Artist* temp = list->pullData(name);
     /* Error check */
     if(!temp) {
         return false;
@@ -60,7 +86,7 @@ bool _add_albums_to_artist(LinkedList* list) {
         if (name.length() == 0) {
             break;
         }
-        addAlbum(name, temp);
+        temp->addAlbum(name);
     }
     std::cout << "Done. Returning to menu.\n";
     std::cout << "\n";

@@ -1,7 +1,7 @@
 
 #include "saveFeatures.hpp"
 #include "linkedList.hpp"
-#include "artistInfo.hpp"
+#include "artist.hpp"
 
 bool saveString(const std::string& s, std::ofstream& out) {
     size_t size = s.size();
@@ -33,13 +33,14 @@ bool saveList(struct LinkedList* list) {
 
     iterator = list->head;
     for(int i = 0; i < static_cast<int>(length); i++) {
-        ArtistInfo* a = iterator->data;
+        Artist* a = iterator->data;
         saveString(a->name, out);
-        saveVectorOfStrings(a->albums, out);
+        saveVectorOfStrings(a->albums(), out);
         iterator = iterator->next;
     }
     return static_cast<bool>(out);
 }
+
 bool loadString(std::string& s, std::ifstream& in) {
     size_t size;
     in.read(reinterpret_cast<char*>(&size), sizeof(size));
@@ -49,7 +50,6 @@ bool loadString(std::string& s, std::ifstream& in) {
 
     return static_cast<bool>(in);
 }
-
 
 bool loadVectorOfStrings(std::vector<std::string>& v, std::ifstream& in) {
     size_t length;
@@ -63,7 +63,6 @@ bool loadVectorOfStrings(std::vector<std::string>& v, std::ifstream& in) {
 
     return static_cast<bool>(in);
 }
-
 
 LinkedList* loadList() {
     std::ifstream in("file.dat", std::ios::binary);
@@ -89,12 +88,12 @@ LinkedList* loadList() {
 
         // Allocate one node and its payload
         struct Node* node = new Node(NULL);
-        node->data = new ArtistInfo;
+        node->data = new Artist;
         node->next = nullptr;
 
         // Load fields
         loadString(node->data->name, in);
-        loadVectorOfStrings(node->data->albums, in);
+        loadVectorOfStrings(node->data->album, in);
 
         // Insert node into list
         if (list->head == nullptr) {
