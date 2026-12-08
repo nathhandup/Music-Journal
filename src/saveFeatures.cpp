@@ -2,6 +2,10 @@
 #include "saveFeatures.hpp"
 #include "linkedList.hpp"
 #include "artist.hpp"
+/*
+
+gotta revamp this now that i've created different classes. there should be a function to
+save for every class, and load for every class. should be way more freaking abstract
 
 bool saveString(const std::string& s, std::ofstream& out) {
     size_t size = s.size();
@@ -107,4 +111,4 @@ LinkedList* loadList() {
 
     return list;
 }
-
+*/

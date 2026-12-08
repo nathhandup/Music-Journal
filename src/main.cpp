@@ -12,6 +12,7 @@
 #include <string>
 
 /* File dependencies */
+#include "albums.hpp"
 #include "artist.hpp"
 #include "linkedList.hpp"
 #include "saveFeatures.hpp"
@@ -20,11 +21,11 @@
 
 int main(void) {
     /* Load list from .bin file */
-    LinkedList* list = loadList();
-    // Test shell. Abstract into a separate function to easily comment out.
-    testShell(list);
+    //LinkedList* list = loadList();
+    // Test shell
+    //testShell(list);
     /* Save list to .bin file then remove from heap */
-    saveList(list);
-    delete list;
+    //saveList(list);
+    //delete list;
     return 0;
 }

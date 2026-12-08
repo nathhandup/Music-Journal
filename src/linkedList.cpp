@@ -22,40 +22,42 @@ bool LinkedList::addData(Artist* value) {
     // Case 1: empty list
     if (head == NULL) {
         head = new Node(value);
-        head->size += 1;
+        size += 1;
         return 1;
     }
 
     // Case 2: new node should go before the head
-    if (value->before(head->data)) {
-        if(value->nameOf() == head->data->nameOf()) {
+    if (value->before(*head->data)) {
+        if(value->getName() == head->data->getName()) {
             std::cerr << "Error in LinkedList::pushData(): Name Already Exits\n";
             return 0;
         }
         Node* newNode = new Node(value);
         newNode->next = head;
         head = newNode;
-        head->size += 1;
+        size += 1;
         return 1;
     }
 
     // Case 3: find proper place to insert in the middle or at end
     Node* current = head;
-    while (current->next && !value->before(current->next->data)) {
+    while (current->next && !value->before(*current->next->data)) {
         current = current->next;
     }
-    if(value->nameOf() == current->data->nameOf()) {
+    if(value->getName() == current->data->getName()) {
         std::cerr << "Error in LinkedList::pushData(): Name Already Exits\n";
         return 0;
     }
     Node* newNode = new Node(value);
     newNode->next = current->next;
     current->next = newNode;
-    head -> size += 1;
+    size += 1;
     return 1;
 }
 
+// current does nothing. lol again
 void LinkedList::printList() const {
+    /*
     Node* current = head;
     if(!head || !head->data) {
         std::cout << "\n";
@@ -70,6 +72,7 @@ void LinkedList::printList() const {
         current = current->next;
     }
     std::cout << "\n";
+    */
 }
 
 bool LinkedList::removeData(std::string value) {
@@ -80,7 +83,7 @@ bool LinkedList::removeData(std::string value) {
     Node* current = head;
     Node* prev = NULL;
     while(current) {
-        if(value == current->data->nameOf()) {
+        if(value == current->data->getName()) {
             if(prev) {
                 prev->next = current->next;
             } else {
@@ -88,7 +91,7 @@ bool LinkedList::removeData(std::string value) {
             }
             delete current->data;
             delete current;
-            head->size -= 1;
+            size -= 1;
             return true;
         }
         prev = current;
@@ -104,7 +107,7 @@ struct Artist* LinkedList::pullData (std::string value) {
     }
     Node* current = head;
     while(current) {
-        if(current->data->nameOf() == value) {
+        if(current->data->getName() == value) {
             return current->data;
         }
         current = current->next;

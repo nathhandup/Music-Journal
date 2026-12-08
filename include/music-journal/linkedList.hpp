@@ -4,14 +4,13 @@
 
 /* Node structure for linked list of ArtistInfo structures */
 struct Node {
-    // MOVE THIS TO THE LINKED LIST CLASS DUMMY
-    int size = 0;
     // artist name and vector of albums
     Artist* data;
     // next node
     Node* next;
     // constructor
-    Node(Artist* val) : size(1), data(val), next(NULL) {};
+    Node() : data(nullptr), next(nullptr) {}
+    Node(Artist* val) : data(val), next(nullptr) {};
 };
 
 class LinkedList {

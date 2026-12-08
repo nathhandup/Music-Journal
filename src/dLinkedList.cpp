@@ -30,8 +30,8 @@ bool DLinkedList::addData(Artist* value) {
     }
 
     // Case 2: new node should go before the head
-    if (value->before(head->data)) {
-        if(value->nameOf() == head->data->nameOf()) {
+    if (value->before(*head->data)) {
+        if(value->getName() == head->data->getName()) {
             std::cerr << "Error in LinkedList::pushData(): Name Already Exits\n";
             return 0;
         }
@@ -49,10 +49,10 @@ bool DLinkedList::addData(Artist* value) {
     // Iterate down the linked list until value no longer belongs before
     // the next node. once we've hit the node that it doesnt belong before,
     // we insert after this node. 
-    while (current->next && value->before(current->next->data)) {
+    while (current->next && value->before(*current->next->data)) {
         current = current->next;
     }
-    if(value->nameOf() == current->data->nameOf()) {
+    if(value->getName() == current->data->getName()) {
         std::cerr << "Error in LinkedList::pushData(): Name Already Exits\n";
         return 0;
     }
@@ -64,7 +64,9 @@ bool DLinkedList::addData(Artist* value) {
     return 1;
 }
 
+// currently does nothing lol
 void DLinkedList::printList() const {
+    /*
     if(0 == size || !head) {
         std::cout << "\n";
         std::cerr << "Error with LinkedList::printList(): List is null/empty\n";
@@ -79,6 +81,7 @@ void DLinkedList::printList() const {
         current = current->next;
     }
     std::cout << "\n";
+    */
 }
 
 bool DLinkedList::removeData(std::string value) {
@@ -88,7 +91,7 @@ bool DLinkedList::removeData(std::string value) {
     }
     DNode* current = head;
     while(current) {
-        if(value == current->data->nameOf()) {
+        if(value == current->data->getName()) {
             if(current->prev) {
                 current->prev->next = current->next;
             } 
@@ -111,7 +114,7 @@ struct Artist* DLinkedList::pullData (std::string value) {
     }
     DNode* current = head;
     while(current) {
-        if(current->data->nameOf() == value) {
+        if(current->data->getName() == value) {
             return current->data;
         }
         current = current->next;

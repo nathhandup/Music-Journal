@@ -4,6 +4,7 @@
 #include "linkedList.hpp"
 #include "artist.hpp"
 
+
 void testShell(LinkedList* list);
 
 // Prints to terminal & reads from terminal

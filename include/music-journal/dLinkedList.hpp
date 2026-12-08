@@ -11,15 +11,17 @@ struct DNode {
     // prev node
     DNode* prev;
     // constructor
-    DNode(Artist* val) : data(val), next(NULL) {}
+    DNode() : data(nullptr), next(nullptr), prev(nullptr) {}
+    DNode(Artist* val) : data(val), next(nullptr), prev(nullptr) {}
 };
 
 class DLinkedList {
-public:
+private: 
     // Head node with all other nodes stored within
     DNode* head;
     // Size of DLinkedList
     int size;
+public:
     // Constructor
     DLinkedList();
     // Deconstructor
