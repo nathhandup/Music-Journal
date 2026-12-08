@@ -4,3 +4,5 @@ bin
 .gitattributes
 build
 file.dat
+env
+

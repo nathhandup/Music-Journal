@@ -1,15 +1,23 @@
 import sys
 from pathlib import Path
 
-# possibly resolve in the future by just moving the pyd file to the python folder, or just have it build straight into here. for now this
-# is acceptable
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(PROJECT_ROOT / "build"))
-import music_journal
+from PySide6.QtGui import QGuiApplication
+from PySide6.QtQml import QQmlApplicationEngine
 
-artist = music_journal.Artist()
+if __name__ == "__main__":
+    app = QGuiApplication(sys.argv)
 
-artist.add_name("Name")
-artist.add_description("Buddy")
+    BASE_DIR = Path(__file__).resolve().parent
+    UI_DIR = BASE_DIR / "UI"
 
-print(artist.get_name())
+    engine = QQmlApplicationEngine()
+    engine.addImportPath(str(UI_DIR))
+    print("Loading MusicJournal.Main...", flush=True)
+    engine.loadFromModule("MusicJournal", "Main")
+
+    print("Loaded root objects:", engine.rootObjects(), flush=True)
+
+    if not engine.rootObjects():
+        sys.exit(-1)
+
+    sys.exit(app.exec())
